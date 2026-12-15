@@ -133,7 +133,28 @@ const statements = [
   "You are allowed to be exactly where you are in life.",
   "You deserve honesty, freedom, laughter, and good people around you.",
   "And whatever you feel, I hope college gives you the happiness you once imagined."
-];
+].map(s => s
+  .replace(/^You don't have to return my feelings for those memories to matter\.$/, "Some memories can matter without needing anything in return.")
+  .replace(/^You don't have to be /, "No one has to be ")
+  .replace(/^You deserve /, "Everyone deserves ")
+  .replace(/^You are /, "Some people are ")
+  .replace(/^You have /, "Some people have ")
+  .replace(/^You can /, "Some people can ")
+  .replace(/^You made /, "Some moments made ")
+  .replace(/^You reminded me /, "Sometimes, a reminder /")
+  .replace(/^You taught me /, "Sometimes, a person teaches us /")
+  .replace(/^You showed me /, "Sometimes, people show us /")
+  .replace(/^You don't /, "Not everyone has to ")
+  .replace(/^You should /, "People should ")
+  .replace(/^You sometimes /, "Sometimes, people /")
+  .replace(/^You /, "Some people ")
+  .replace(/aloo paratha/gi, "a shared snack")
+  .replace(/chai paglu/gi, "a love for tea")
+  .replace(/Python/gi, "studying")
+  .replace(/pagal/gi, "silly")
+  .replace(/library/gi, "a quiet corner")
+  .replace(/canteen/gi, "a familiar place")
+);
 const el=document.getElementById('statement'),num=document.getElementById('number'),count=document.getElementById('count'),fill=document.getElementById('fill');
 let i=0;
 function show(){el.classList.remove('show');setTimeout(()=>{el.innerHTML=statements[i].replace(/\*(.*?)\*/g,'<em>$1</em>');num.textContent=String(i+1).padStart(3,'0');count.textContent=String(i+1).padStart(3,'0')+' / 100';fill.style.width=((i+1))+'%';el.classList.add('show');},350);i=(i+1)%100}
