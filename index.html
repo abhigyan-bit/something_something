@@ -62,18 +62,16 @@ footer{color:#e0c99e}
 @media(max-width:600px){.stage{box-shadow:0 18px 70px rgba(0,0,0,.5),0 0 32px rgba(202,164,94,.10),inset 0 1px rgba(255,255,255,.15)}h1{letter-spacing:.23em}}
 
 
-/* enchanted cursor + trailing stardust */
+/* floating star cursor and comet-like sparkle trail */
 @media (hover:hover) and (pointer:fine){
  body,button,.statement{cursor:none}
- .magic-cursor{position:fixed;left:0;top:0;width:18px;height:18px;z-index:20;pointer-events:none;border:1px solid rgba(255,224,160,.95);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 12px rgba(255,213,137,.8),0 0 28px rgba(255,213,137,.38);transition:width .18s,height .18s;mix-blend-mode:screen}
- .magic-cursor:before,.magic-cursor:after{content:"";position:absolute;left:50%;top:50%;background:#ffe6ad;transform:translate(-50%,-50%);box-shadow:0 0 8px #ffe6ad}
- .magic-cursor:before{width:2px;height:28px}.magic-cursor:after{width:28px;height:2px}
- .magic-cursor.active{width:28px;height:28px}
- .cursor-core{position:absolute;width:4px;height:4px;left:50%;top:50%;border-radius:50%;background:#fff4d4;transform:translate(-50%,-50%);box-shadow:0 0 10px 3px #eac477}
- .trail-dot{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;z-index:19;pointer-events:none;background:#f6d995;box-shadow:0 0 8px 2px rgba(255,215,145,.7);transform:translate(-50%,-50%);animation:trailFade .7s ease-out forwards}
+ .magic-cursor{position:fixed;left:0;top:0;z-index:20;pointer-events:none;color:#ffe7ae;font-size:25px;line-height:1;transform:translate(-50%,-55%);text-shadow:0 0 7px #fff0c7,0 0 17px #e7bd72,0 0 30px rgba(231,189,114,.75);animation:starTurn 7s linear infinite;transition:font-size .18s,color .18s}
+ .magic-cursor.active{font-size:34px;color:#fff4d4}
+ .trail-star{position:fixed;left:0;top:0;z-index:19;pointer-events:none;color:#f7d99d;font-size:12px;line-height:1;transform:translate(-50%,-50%);text-shadow:0 0 9px #f4cf85;animation:cometFade .85s ease-out forwards}
 }
-@keyframes trailFade{to{opacity:0;transform:translate(-50%,-50%) scale(.1)}}
-@media (hover:none),(pointer:coarse){.magic-cursor,.trail-dot{display:none}}
+@keyframes starTurn{to{rotate:360deg}}
+@keyframes cometFade{0%{opacity:.95;scale:1}100%{opacity:0;translate:0 -19px;scale:.15}}
+@media (hover:none),(pointer:coarse){.magic-cursor,.trail-star{display:none}}
 
 </style>
 </head>
@@ -212,6 +210,37 @@ const c=document.getElementById('fx'),ctx=c.getContext('2d');let w,h,dots=[];
 function resize(){w=c.width=innerWidth;h=c.height=innerHeight;dots=Array.from({length:65},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.4,s:Math.random()*.22+.06,p:Math.random()*6.28}))}
 function frame(t){ctx.clearRect(0,0,w,h);for(const p of dots){p.x+=Math.sin(t*.0004+p.p)*.12;p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}const a=.15+.22*(.5+.5*Math.sin(t*.001+p.p));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle='rgba(236,203,128,'+a+')';ctx.fill()}requestAnimationFrame(frame)}
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+
+/* floating star pointer */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ const pointer=document.createElement('div');
+ pointer.className='magic-cursor';
+ pointer.textContent='✦';
+ document.body.appendChild(pointer);
+ let lastTrail=0;
+ document.addEventListener('mousemove',e=>{
+  pointer.style.left=e.clientX+'px';
+  pointer.style.top=e.clientY+'px';
+  const now=performance.now();
+  if(now-lastTrail>24){
+   const star=document.createElement('span');
+   star.className='trail-star';
+   star.textContent=Math.random()>.5?'✧':'·';
+   star.style.left=(e.clientX+(Math.random()-.5)*7)+'px';
+   star.style.top=(e.clientY+(Math.random()-.5)*7)+'px';
+   star.style.fontSize=(Math.random()*8+7)+'px';
+   document.body.appendChild(star);
+   star.addEventListener('animationend',()=>star.remove());
+   lastTrail=now;
+  }
+ });
+ document.addEventListener('mouseover',e=>{
+  if(e.target.closest('button,.statement'))pointer.classList.add('active');
+ });
+ document.addEventListener('mouseout',e=>{
+  if(e.target.closest('button,.statement'))pointer.classList.remove('active');
+ });
+}
 </script>
 </body>
 </html>
