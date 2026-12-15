@@ -80,20 +80,20 @@ footer{color:#e0c99e}
 <main>
 <header><div class="eyebrow">A LITTLE COLLECTION OF THOUGHTS</div><h1>100 THINGS ABOUT YOU</h1><div class="rule"></div></header>
 <div class="subtle"><span id="ambientA">little things • quiet kindness • warm moments •</span><span id="ambientB">your presence matters • gentle strength •</span></div>
-<section class="stage"><div class="ornament" aria-hidden="true"></div><div class="number" id="number">001 / 100</div><div class="statement" id="statement" title="Click to see the next thought"></div><div class="hint">A SMALL THOUGHT, AT A TIME</div><div class="controls"><button class="navbtn" id="prev" aria-label="Previous thought">‹</button><button class="navbtn nextbtn" id="next">NEXT THOUGHT&nbsp; →</button><button class="navbtn" id="random" aria-label="Random thought">✧</button></div></section>
+<section class="stage"><div class="ornament" aria-hidden="true"></div><div class="number" id="number">001 / 100</div><div class="statement" id="statement" title="Click to see the next thought"></div><div class="hint">A SMALL THOUGHT, AT A TIME</div><div class="controls"><button class="navbtn" id="prev" aria-label="Previous thought">‹</button><button class="navbtn nextbtn" id="next">NEXT THOUGHT&nbsp; →</button></div></section>
 <footer><span>STATEMENTS APPEARED</span><div class="track"><div class="fill" id="fill"></div></div><span id="count">001 / 100</span></footer>
 </main>
 <script>
 const statements = [
-  "You have a way of making an ordinary afternoon feel a little less ordinary.",
-  "You probably don't notice how much the little things you do can stay with someone.",
-  "Some moments make sense only when remembered later.",
-  "Your laugh has a way of making even a random moment feel memorable.",
-  "Not every lovely thing needs a name.",
-  "Certain conversations leave the day feeling a little lighter.",
-  "An unexpected kindness can outlast a carefully planned occasion.",
-  "Even the briefest detours can become favourite memories.",
-  "There is a quiet charm in being understood without a long explanation.",
+  "Those little library breaks somehow became more memorable than the pages we were supposed to read.",
+  "A simple canteen plan, especially when parathas were involved, could turn into the nicest part of the day.",
+  "Even a random pani puri plan has a way of becoming a favourite little memory.",
+  "Tea tastes a little better when the conversation keeps finding one more thing to talk about.",
+  "Your teasing and those perfectly timed comebacks are harder to forget than you probably realise.",
+  "The small moments of helping each other study felt nicer than either of us would admit.",
+  "Even casual plans and little invitations could make an ordinary day feel different.",
+  "I still remember how easily a normal conversation could turn into laughter.",
+  "You probably don't notice how much these little moments can stay with someone.",
   "You have just enough mischief to keep things interesting.",
   "You have a talent for turning an almost-plan into a story worth telling.",
   "You may forget the little things you say; someone else might remember them.",
@@ -191,11 +191,9 @@ let i=0,timer;
 function render(){el.classList.remove('show');setTimeout(()=>{el.textContent=statements[i];num.textContent=String(i+1).padStart(3,'0')+' / 100';count.textContent=String(i+1).padStart(3,'0')+' / 100';fill.style.width=(i+1)+'%';el.classList.add('show');},120)}
 function next(){i=(i+1)%100;render();resetTimer()}
 function previous(){i=(i+99)%100;render();resetTimer()}
-function randomThought(){let n;do{n=Math.floor(Math.random()*100)}while(n===i);i=n;render();resetTimer()}
 function resetTimer(){clearInterval(timer);timer=setInterval(()=>{i=(i+1)%100;render()},15000)}
 document.getElementById('next').addEventListener('click',next);
 document.getElementById('prev').addEventListener('click',previous);
-document.getElementById('random').addEventListener('click',randomThought);
 el.addEventListener('click',next);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();});
 render();resetTimer();
