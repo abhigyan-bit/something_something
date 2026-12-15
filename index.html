@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Things About You</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#111a30 0%,#080c19 52%,#020309 100%);color:#f4eddd;font-family:Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:38px 5vw 28px;text-align:center}
+h1{font-size:clamp(20px,3vw,38px);font-weight:400;letter-spacing:.27em;margin:0;color:#f4eddd;text-shadow:0 0 22px #c99d50}
+.rule{height:1px;width:min(560px,75vw);margin:17px auto 0;background:linear-gradient(90deg,transparent,#c9a356,transparent)}
+.stage{width:min(100%,1000px);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:35px 20px}
+.number{font:700 14px Arial,sans-serif;letter-spacing:.45em;color:#eccb80;margin-bottom:38px}
+.statement{font-size:clamp(27px,4.4vw,52px);line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.97);transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.2,.8,.2,1);text-wrap:balance}
+.statement.show{opacity:1;transform:translateY(0) scale(1)}
+.statement em{font-style:italic;color:#eccb80;font-weight:bold}
+.subtle{position:absolute;left:5vw;right:5vw;top:24%;display:flex;justify-content:space-between;gap:20px;overflow:hidden;white-space:nowrap;color:rgba(205,189,156,.27);font-size:clamp(11px,1.4vw,17px);letter-spacing:.04em;pointer-events:none}
+.subtle span{animation:drift 34s linear infinite}.subtle span:nth-child(2){animation:driftBack 42s linear infinite}
+@keyframes drift{from{transform:translateX(8vw)}to{transform:translateX(-12vw)}}@keyframes driftBack{from{transform:translateX(-5vw)}to{transform:translateX(10vw)}}
+footer{width:100%;font:11px Arial,sans-serif;letter-spacing:.18em;color:#cdbd9c;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.track{height:2px;background:#292b36;position:relative;flex:1;max-width:520px}.fill{height:100%;width:0;background:#c9a356;box-shadow:0 0 12px #c9a356;transition:width .7s ease}
+@media(max-width:600px){main{padding:28px 6vw 22px}.stage{padding:20px 10px}.number{margin-bottom:25px}footer{font-size:9px;letter-spacing:.1em}.subtle{top:20%}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+<header><h1>100 THINGS ABOUT YOU</h1><div class="rule"></div></header>
+<div class="subtle"><span id="ambientA">little things • quiet kindness • warm moments •</span><span id="ambientB">your presence matters • gentle strength •</span></div>
+<section class="stage"><div class="number" id="number">001</div><div class="statement" id="statement"></div></section>
+<footer><span>STATEMENTS APPEARED</span><div class="track"><div class="fill" id="fill"></div></div><span id="count">001 / 100</span></footer>
+</main>
+<script>
+const statements = [
+"You make *ordinary moments* feel important.","Your *presence* changes the atmosphere.","You notice the *little things*.","You have a way of making people feel *seen*.","Your strength doesn't always need to be *loud*.","Some people are remembered *without trying*.","Rooms feel *warmer* after you walk in.","You listen as though *every word* matters.","Silence feels *comfortable* when you are there.","You carry calm into *noisy places*.",
+"People *exhale* a little around you.","You remember the details everyone assumed *nobody noticed*.","Your laugh *rearranges* a room.","You are *gentle* without ever being fragile.","You say *thank you* like you mean it.","You make *effort* look effortless.","You ask the *second question*, the one that matters.","Your *kindness* has no audience.","You turn *strangers* into familiar faces.","You leave places a little *better* than you found them.",
+"You are *unmistakably* yourself.","Your *honesty* is soft, but never vague.","You hold *space* for people without announcing it.","You *forgive* with a grace most people never learn.","Your *patience* is a quiet kind of generosity.","You know when to *speak*, and when to simply stay.","You make *difficult days* feel survivable.","Your *curiosity* keeps the world interesting.","You find *beauty* in places others walk past.","You *show up*, and that changes everything.",
+"You are *steady* when others are shaking.","Your *courage* rarely announces itself.","You *believe in people* before they have proof.","Your warmth is *never forced*.","You are comfortable with *who you are becoming*.","Your *quiet moments* say more than most speeches.","You make simple plans feel like *occasions*.","You *care* in specific, thoughtful ways.","You notice *how people feel*, not only what they say.","Your *consistency* is a gift to everyone near you.",
+"You *disagree* gracefully.","You *celebrate* other people's wins without keeping score.","You are proof that *gentle people* endure.","You give *credit* freely and take responsibility honestly.","People *trust* you faster than they realize.","Your *voice* sounds like reassurance.","You make *waiting* feel shorter.","Your *style* belongs entirely to you.","You do small favors so naturally that *nobody can repay them*.","You remember *birthdays, names*, and the stories behind them.",
+"You have a *talent for timing*, and know when to lighten the mood.","You turn *awkward* into easy.","You make people feel *at home* almost anywhere.","Your *humor* includes everyone.","You carry *quietly* what would break others.","You are *brave* in ways nobody applauds.","You make good ideas feel *safe to say aloud*.","You *encourage* without ever condescending.","You *stay kind* when it would be easier not to.","Your *standards* are high, and your grace is higher.",
+"You notice what i *became*.","You can *change a mood* with a single sentence.","People *borrow* your courage without ever telling you.","You make *sincerity* look elegant.","Your *influence* is felt long after you leave.","You teach by *example*, never by lecture.","You make *mistakes* feel human, not final.","You *inspire* people to try without pressuring them.","Your *words* stay with people for years.","You are the reason *someone* kept going.",
+"You turn *ordinary places* into memories.","You *listen* between the lines.","You are *gracious* in small moments, which is where it counts.","You treat *everyone* as though they matter, because to you they do.","Your *intuition* arrives quietly, then proves itself.","You are *soft* and unshakable at the same time.","You are *growing* in ways you don't always see.","You have a presence that *cannot be imitated*.","You are only *easy to miss* if no one is paying attention.","You make *time* feel generous.",
+"You *make room* at your table, and in your story.","You show people how to be *gentler* with themselves.","You have *depth* that reveals itself slowly.","Your *loyalty* is quiet, and it never wavers.","You can be *serious* without being distant.","You are *thoughtful* in ways that never ask for thanks.","You treat a *conversation* like something precious.","You make good days *better* and heavy days lighter.","Your *smile* has never felt like an obligation.","You *understand* more than you say.",
+"You leave people feeling *capable*.","You make *belonging* feel simple.","You shape the people around you, *gently and for good*.","You are remembered in *details*: a phrase, a gesture, a tone.","You *matter* in ways that never fit into one sentence.","People *notice* when you are missing, and feel it when you return.","You are the kind of person *people hope to become*.","You *deserve* the same care you give so freely.","The world is *quietly better* because you are in it.","And these are *only a hundred* of the countless reasons."
+];
+const el=document.getElementById('statement'),num=document.getElementById('number'),count=document.getElementById('count'),fill=document.getElementById('fill');
+let i=0;
+function show(){el.classList.remove('show');setTimeout(()=>{el.innerHTML=statements[i].replace(/\*(.*?)\*/g,'<em>$1</em>');num.textContent=String(i+1).padStart(3,'0');count.textContent=String(i+1).padStart(3,'0')+' / 100';fill.style.width=((i+1))+'%';el.classList.add('show');},350);i=(i+1)%100}
+setTimeout(()=>{show();setInterval(show,5100)},1800);
+const c=document.getElementById('fx'),ctx=c.getContext('2d');let w,h,dots=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight;dots=Array.from({length:65},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.4,s:Math.random()*.22+.06,p:Math.random()*6.28}))}
+function frame(t){ctx.clearRect(0,0,w,h);for(const p of dots){p.x+=Math.sin(t*.0004+p.p)*.12;p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}const a=.15+.22*(.5+.5*Math.sin(t*.001+p.p));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle='rgba(236,203,128,'+a+')';ctx.fill()}requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
