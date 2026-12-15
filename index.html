@@ -38,6 +38,29 @@ header:after{content:"✧  ·  ✦  ·  ✧";display:block;margin-top:12px;color
 footer:before{content:"✦";color:rgba(226,190,123,.65);margin-right:2px}
 @media(max-width:600px){header:after{font-size:11px;margin-top:9px}.stage .ornament{inset:7px}}
 
+
+/* enchanted-night upgrade */
+body{background:radial-gradient(ellipse at 50% 46%,rgba(73,77,125,.32),transparent 42%),radial-gradient(ellipse at 12% 15%,rgba(182,139,78,.16),transparent 34%),radial-gradient(ellipse at 88% 85%,rgba(112,92,158,.17),transparent 33%),#050713}
+body:before{width:min(92vw,900px);height:min(92vw,900px);border-color:rgba(231,198,135,.18);box-shadow:0 0 120px rgba(196,156,91,.12),inset 0 0 100px rgba(194,151,79,.07);animation:haloPulse 8s ease-in-out infinite}
+body:after{width:min(110vw,1080px);height:min(110vw,1080px);border-color:rgba(216,190,143,.10);animation:orbit 160s linear infinite}
+@keyframes haloPulse{50%{box-shadow:0 0 155px rgba(196,156,91,.19),inset 0 0 130px rgba(194,151,79,.10);opacity:.72}}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.stage{border-color:rgba(239,207,143,.43);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(194,151,79,.045));box-shadow:0 28px 110px rgba(0,0,0,.48),0 0 55px rgba(202,164,94,.10),inset 0 1px rgba(255,255,255,.15);backdrop-filter:blur(16px)}
+.stage:before,.stage:after{font-size:23px;text-shadow:0 0 18px #e8c47d}
+.statement{text-shadow:0 0 28px rgba(235,204,139,.13)}
+.statement.show{text-shadow:0 0 34px rgba(235,204,139,.20)}
+.statement em{color:#ffe0a0;text-shadow:0 0 20px rgba(255,213,137,.28)}
+.eyebrow{color:#e4c58d;text-shadow:0 0 14px rgba(224,185,113,.35)}
+h1{letter-spacing:.36em;text-shadow:0 0 14px rgba(220,181,105,.55),0 0 38px rgba(220,181,105,.24)}
+.navbtn{border-color:rgba(238,202,132,.58);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 0 20px rgba(218,177,105,.07),inset 0 0 14px rgba(218,177,105,.06)}
+.navbtn:hover{background:rgba(218,177,105,.24);box-shadow:0 0 30px rgba(218,177,105,.28);color:#fff1cf}
+.fill{background:linear-gradient(90deg,#8c693c,#f5d995,#fff0c8);box-shadow:0 0 18px #e5bd72}
+.subtle{color:rgba(225,199,151,.27);text-shadow:0 0 16px rgba(225,199,151,.18)}
+footer{color:#e0c99e}
+.sparkle{position:fixed;z-index:4;pointer-events:none;color:#ffe4a8;font-size:12px;animation:sparkleOut 1.2s ease-out forwards;text-shadow:0 0 12px #f6cf83}
+@keyframes sparkleOut{0%{opacity:0;transform:translateY(8px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.5)}}
+@media(max-width:600px){.stage{box-shadow:0 18px 70px rgba(0,0,0,.5),0 0 32px rgba(202,164,94,.10),inset 0 1px rgba(255,255,255,.15)}h1{letter-spacing:.23em}}
+
 </style>
 </head>
 <body>
@@ -50,39 +73,39 @@ footer:before{content:"✦";color:rgba(226,190,123,.65);margin-right:2px}
 </main>
 <script>
 const statements = [
-  "Some afternoons seem to keep a little sunlight, long after they end.",
-  "Little acts of thoughtfulness rarely know how far they travel.",
+  "You have a way of making an ordinary afternoon feel a little less ordinary.",
+  "You probably don't notice how much the little things you do can stay with someone.",
   "Some moments make sense only when remembered later.",
-  "A laugh can turn an ordinary exchange into a tiny favourite.",
+  "Your laugh has a way of making even a random moment feel memorable.",
   "Not every lovely thing needs a name.",
   "Certain conversations leave the day feeling a little lighter.",
   "An unexpected kindness can outlast a carefully planned occasion.",
   "Even the briefest detours can become favourite memories.",
   "There is a quiet charm in being understood without a long explanation.",
-  "Some kinds of mischief make a day feel less ordinary.",
-  "Sometimes the unexpected answer becomes the better story.",
-  "A passing remark can become a quiet favourite.",
-  "Some smiles arrive like a pause in a busy day.",
+  "You have just enough mischief to keep things interesting.",
+  "You have a talent for turning an almost-plan into a story worth telling.",
+  "You may forget the little things you say; someone else might remember them.",
+  "Your smile can be the nicest interruption in an otherwise ordinary day.",
   "Little details have a habit of becoming the whole story.",
   "Not everything worth remembering looks important at first.",
-  "A shared laugh can make even a short wait feel shorter.",
-  "Some humour is best understood by the people who were there.",
-  "A familiar kind of chaos can feel oddly comforting.",
+  "You make little in-between moments feel like they belong in the story.",
+  "You have a kind of humour that makes ordinary conversations unexpectedly fun.",
+  "Your little bits of chaos are, honestly, part of the charm.",
   "Even silence has its own kind of company.",
   "Some days are stitched together by tiny, happy accidents.",
   "Everyone has a picture of life that once felt certain.",
   "Plans change; the good parts don't always disappear with them.",
-  "Some hopes are spoken casually, but they are anything but small.",
+  "You talk about big dreams so casually that it's easy to miss how much they mean.",
   "Growing up means finding beauty in the version that actually happens.",
   "Not every unfinished plan is a disappointment.",
   "Some dreams simply take the scenic route.",
   "There is something lovely about a mind full of possibilities.",
   "A playful spirit can make the most routine day feel new.",
-  "A quick comeback deserves its own little applause.",
-  "There's a special charm in people who don't take every little thing seriously.",
+  "Your comebacks deserve a warning label: unexpectedly hard not to laugh at.",
+  "You can make a serious moment funny without even planning to.",
   "A little stubbornness can be oddly endearing.",
   "Not every serious face is serious for long.",
-  "A playful eye-roll can be a whole conversation by itself.",
+  "Even your expressions sometimes say more than a whole conversation.",
   "Learning takes patience, curiosity, and the occasional laugh.",
   "Small victories deserve more celebration than they usually get.",
   "Progress rarely makes a grand entrance.",
@@ -109,15 +132,15 @@ const statements = [
   "Life is always larger than the moments caught in memory.",
   "Everyone is carrying plans that are still taking shape.",
   "A passing remark can return as a favourite thought.",
-  "Sometimes a voice is remembered for the ease it brings.",
-  "An invitation can be warm without needing a particular answer.",
-  "Some expressions are impossible to forget, even without trying.",
+  "There's something reassuring about a familiar voice on a busy day.",
+  "You should never feel you have to say yes just to make a moment matter.",
+  "There are expressions of yours that are hard not to remember.",
   "Some laughter stays in the air a little longer.",
   "Everyday conversations have their own quiet magic.",
-  "Even the most ordinary topics can become unexpectedly entertaining.",
+  "You can make the most random topic surprisingly entertaining.",
   "Curiosity makes even ordinary tasks more interesting.",
   "Learning alongside someone can make the hard parts easier.",
-  "Some encouragement stays with a person longer than expected.",
+  "You have more influence with a few encouraging words than you might realise.",
   "Good intentions matter most when paired with understanding.",
   "Care is not a reason to hurry someone else's choices.",
   "Everyone deserves the freedom to move at their own pace.",
@@ -164,6 +187,13 @@ document.getElementById('random').addEventListener('click',randomThought);
 el.addEventListener('click',next);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')previous();});
 render();resetTimer();
+
+function makeSparkle(x,y){
+ const s=document.createElement('span');s.className='sparkle';s.textContent=['✦','✧','·','✷'][Math.floor(Math.random()*4)];
+ s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1250);
+}
+document.addEventListener('click',e=>{for(let k=0;k<5;k++){makeSparkle(e.clientX+(Math.random()-.5)*48,e.clientY+(Math.random()-.5)*38)}});
+
 const c=document.getElementById('fx'),ctx=c.getContext('2d');let w,h,dots=[];
 function resize(){w=c.width=innerWidth;h=c.height=innerHeight;dots=Array.from({length:65},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.4,s:Math.random()*.22+.06,p:Math.random()*6.28}))}
 function frame(t){ctx.clearRect(0,0,w,h);for(const p of dots){p.x+=Math.sin(t*.0004+p.p)*.12;p.y-=p.s;if(p.y<0){p.y=h;p.x=Math.random()*w}const a=.15+.22*(.5+.5*Math.sin(t*.001+p.p));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle='rgba(236,203,128,'+a+')';ctx.fill()}requestAnimationFrame(frame)}
